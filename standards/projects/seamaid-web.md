@@ -6,6 +6,13 @@
 - Style UI with Tailwind CSS v3 utility classes. Do not upgrade to Tailwind CSS v4 or introduce another styling system.
 - Do not use CSS Modules. Do not add or import `*.module.css` or `*.module.scss` files, and do not enable `cssModules`.
 
+## React Strict Mode
+
+- React Strict Mode is off. Keep `reactStrictMode: false` in `next.config.ts`. Do not set it to `true`, and do not wrap the app or any subtree in `<StrictMode>` or `<React.StrictMode>`.
+- Development does not double-invoke render, state initializers, or effects. Do not add double-invocation guards, refs that skip the first effect run, or other Strict Mode compensations.
+- A single effect run in development is expected. Do not treat it as a bug, and do not re-enable Strict Mode to restore double-mounting.
+- Strict Mode being off does not permit leaking subscriptions, timers, listeners, or in-flight requests. Still clean them up on unmount and when effect dependencies change.
+
 ## Browser Compatibility
 
 - The lowest browser version the product must support is Chrome 88.
