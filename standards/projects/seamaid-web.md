@@ -45,10 +45,11 @@
 
 - Running the lint check is the first step of the pull request (PR) flow, before any other PR step: run `zsh -lic 'ci lint --base <ref>'`.
 - `--base <ref>` is an optional argument of the lint command, but the PR flow requires it by default: ask the developer which base ref to compare against before running the check. Skip asking only when the developer has already specified the base ref earlier in the same task, and reuse that value.
+- After each lint run, review every reported error for the risk of crashing the application in the browser during normal use. Report each such risk to the developer, listing the user actions that could trigger the crash, the cause, and the priority. Fix every such error and re-run lint to verify the fixes before continuing the PR flow.
 - If the check reports problems, fix them and re-run the check until it passes; do not continue the PR flow until then.
 - Code review is mandatory for the fixed code: review every change produced by lint auto-fix or by manual fixes before continuing the PR flow, and confirm each change stays within lint, formatting, and type-safety scope without breaking the task's acceptance goal (requested behavior, delivered features, and already verified acceptance criteria).
 - If a fix goes beyond formatting or risks breaking the acceptance goal, revert that change and replace it with the minimal change that keeps the acceptance goal intact, then re-run the lint check.
-- Only an explicit developer reply of `强制提交` ("force submit") bypasses this lint gate for the current PR.
+- Only an explicit developer reply of `强制提交` ("force submit") can bypass other lint problems for the current PR. It never bypasses the requirement to report and fix browser runtime crash risks.
 - After the lint check reports no problems, pause the PR creation workflow and ask the developer to manually check that the version number is correct and whether the static branch needs to be synchronized.
 - Resume the PR creation workflow only after the developer explicitly replies `继续` ("continue"). Until then, remain paused and do not create the PR.
 
