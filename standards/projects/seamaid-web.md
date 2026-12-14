@@ -37,9 +37,18 @@
 
 - Mock backend API responses through custom React hooks, using `setTimeout` to simulate asynchronous server latency and Mock.js to generate response data. Match the expected backend response structure.
 
+## Web Config
+
+- After modifying configuration in `web-config`, run `pnpm run gen-config:draft` to synchronize the configuration.
+
 ## Code Formatting
 
 - Changes outside the task scope caused by code formatting tools do not need to be reverted.
+
+## Static Export Directory
+
+- Treat all contents of `static-export/` as read-only. Modify them only if the user explicitly invokes the `sync-static-export-branch` skill and the changes are part of that skill's workflow.
+- When using the `sync-static-export-branch` skill, reuse the Node.js version and browser already installed on the system. Skip any Node.js or browser download or installation steps specified by the skill.
 
 ## Pull Request Prerequisites
 
