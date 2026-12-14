@@ -193,7 +193,7 @@ for (const launch of [
     });
     assert.notEqual(result.isError, true);
     assert.deepEqual(result.content, [{ type: "text", text: await getCodingStandards("spammer-web") }]);
-    assert.match(JSON.stringify(result.content), /JSDoc/);
+    assert.match(JSON.stringify(result.content), /Do not write comments that merely restate/);
     assert.match(JSON.stringify(result.content), /useTranslation/);
     assert.match(JSON.stringify(result.content), /ui-design/);
     assert.match(JSON.stringify(result.content), /500/);
